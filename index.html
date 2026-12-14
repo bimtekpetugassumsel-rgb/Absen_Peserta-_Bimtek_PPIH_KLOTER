@@ -1,0 +1,2523 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#047857">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Scanner &amp; Generator Barcode 128 - PPIH Kloter 1448 H / 2026 M</title>
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Scanner%20Barcode%20128%20PPIH%20Kloter%22%2C%22short_name%22%3A%22PPIH%20Scanner%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23f8fafc%22%2C%22theme_color%22%3A%22%23047857%22%7D">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: contain;
+        }
+        button, a, select, input, label {
+            touch-action: manipulation;
+        }
+        @keyframes scanLine {
+            0% { top: 12%; }
+            50% { top: 86%; }
+            100% { top: 12%; }
+        }
+        .scanner-laser {
+            position: absolute;
+            left: 6%;
+            width: 88%;
+            height: 2.5px;
+            background: #10b981;
+            box-shadow: 0 0 10px 2px rgba(16, 185, 129, 0.85);
+            animation: scanLine 2.0s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 20;
+        }
+        #reader video {
+            border-radius: 0.75rem;
+            object-fit: cover;
+            width: 100% !important;
+            max-height: 320px;
+        }
+        #reader img {
+            border-radius: 0.75rem;
+            max-height: 260px;
+            margin: 0 auto;
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #barcodePrintArea, #barcodePrintArea * {
+                visibility: visible;
+            }
+            #barcodePrintArea {
+                position: static;
+                width: 100%;
+                max-height: none !important;
+                overflow: visible !important;
+            }
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.left-3\.5{left:0.875rem}.right-5{right:1.25rem}.top-0{top:0px}.top-3{top:0.75rem}.z-30{z-index:30}.z-50{z-index:50}.col-span-2{grid-column:span 2 / span 2}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-3\.5{margin-bottom:0.875rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mr-1{margin-right:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-2{height:0.5rem}.h-20{height:5rem}.h-4{height:1rem}.h-full{height:100%}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.min-h-\[250px\]{min-height:250px}.w-1\/2{width:50%}.w-2{width:0.5rem}.w-20{width:5rem}.w-4{width:1rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-7xl{max-width:80rem}.max-w-\[165px\]{max-width:165px}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.translate-y-2{--tw-translate-y:0.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-1{gap:0.25rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-500\/40{border-color:rgb(16 185 129 / 0.4)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-white\/25{border-color:rgb(255 255 255 / 0.25)}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-emerald-600{--tw-border-opacity:1;border-color:rgb(5 150 105 / var(--tw-border-opacity, 1))}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94 / var(--tw-border-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/30{background-color:rgb(236 253 245 / 0.3)}.bg-emerald-50\/70{background-color:rgb(236 253 245 / 0.7)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-emerald-800{--tw-bg-opacity:1;background-color:rgb(6 95 70 / var(--tw-bg-opacity, 1))}.bg-emerald-950\/40{background-color:rgb(2 44 34 / 0.4)}.bg-emerald-950\/50{background-color:rgb(2 44 34 / 0.5)}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-100\/80{background-color:rgb(241 245 249 / 0.8)}.bg-slate-200\/80{background-color:rgb(226 232 240 / 0.8)}.bg-slate-50\/60{background-color:rgb(248 250 252 / 0.6)}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-teal-50{--tw-bg-opacity:1;background-color:rgb(240 253 250 / var(--tw-bg-opacity, 1))}.bg-teal-800{--tw-bg-opacity:1;background-color:rgb(17 94 89 / var(--tw-bg-opacity, 1))}.bg-teal-900\/50{background-color:rgb(19 78 74 / 0.5)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-teal-100{--tw-bg-opacity:1;background-color:rgb(204 251 241 / var(--tw-bg-opacity, 1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-rose-700{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emerald-800{--tw-gradient-from:#065f46 var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 95 70 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-emerald-700{--tw-gradient-to:rgb(4 120 87 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #047857 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-teal-700{--tw-gradient-to:#0f766e var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-4{padding-bottom:1rem}.pl-9{padding-left:2.25rem}.pr-3{padding-right:0.75rem}.pt-1{padding-top:0.25rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234 / var(--tw-text-opacity, 1))}.text-purple-700{--tw-text-opacity:1;color:rgb(126 34 206 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-teal-600{--tw-text-opacity:1;color:rgb(13 148 136 / var(--tw-text-opacity, 1))}.text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/80{color:rgb(255 255 255 / 0.8)}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.text-purple-800{--tw-text-opacity:1;color:rgb(107 33 168 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-teal-800{--tw-text-opacity:1;color:rgb(17 94 89 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.accent-emerald-600{accent-color:#059669}.opacity-0{opacity:0}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-300:hover{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-600:hover{--tw-bg-opacity:1;background-color:rgb(71 85 105 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-teal-900\/70:hover{background-color:rgb(19 78 74 / 0.7)}.hover\:bg-white\/25:hover{background-color:rgb(255 255 255 / 0.25)}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:text-emerald-800:hover{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\:text-teal-800:hover{--tw-text-opacity:1;color:rgb(17 94 89 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.focus\:border-emerald-500:focus{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.focus\:border-emerald-600:focus{--tw-border-opacity:1;border-color:rgb(5 150 105 / var(--tw-border-opacity, 1))}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-emerald-200:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(167 243 208 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:col-span-1{grid-column:span 1 / span 1}.sm\:mt-0{margin-top:0px}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:gap-4{gap:1rem}.sm\:space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.sm\:self-auto{align-self:auto}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-0{padding-left:0px;padding-right:0px}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-12{padding-top:3rem;padding-bottom:3rem}.sm\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:inline-flex{display:inline-flex}.md\:hidden{display:none}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:justify-between{justify-content:space-between}}@media (min-width: 1024px){.lg\:col-span-3{grid-column:span 3 / span 3}.lg\:col-span-4{grid-column:span 4 / span 4}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-6{grid-column:span 6 / span 6}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:justify-end{justify-content:flex-end}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style></head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col pb-safe">
+
+    <!-- Top Header -->
+    <header class="bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-white/15 p-2.5 rounded-xl backdrop-blur-sm border border-white/20">
+                            <i class="fa-solid fa-barcode text-2xl text-emerald-200"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-base sm:text-xl font-extrabold tracking-tight">SCANNER BARCODE 128 PPIH KLOTER</h1>
+                            <p class="text-[11px] sm:text-sm text-emerald-100 font-medium">Tahun 1448 H / 2026 M • Android Ready, Code 128 &amp; Sheets</p>
+                        </div>
+                    </div>
+                    <span id="networkStatusPill" class="inline-flex md:hidden items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-950/50 text-emerald-100 border border-white/15">
+                        <span id="networkDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span id="networkText">Online</span>
+                    </span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="networkStatusPillDesktop" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-950/40 text-emerald-100 border border-white/15">
+                        <span id="networkDotDesktop" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span id="networkTextDesktop">Online</span>
+                    </span>
+                    <button type="button" onclick="openAndroidCapModal()" class="inline-flex items-center gap-2 px-3 py-2.5 rounded-xl bg-teal-900/50 hover:bg-teal-900/70 text-emerald-100 text-xs sm:text-sm font-semibold border border-white/20 transition">
+                        <i class="fa-brands fa-android"></i>
+                        <span>Config Android</span>
+                    </button>
+                    <button type="button" onclick="openSetupModal()" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold border border-white/25 transition">
+                        <i class="fa-solid fa-table"></i>
+                        <span>Setup Sheets</span>
+                    </button>
+                    <button type="button" onclick="downloadStandaloneApp()" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs sm:text-sm font-bold shadow transition">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Simpan (.html)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner Peringatan Konteks Non-HTTPS di Android -->
+    <div id="insecureContextBanner" class="hidden bg-amber-50 border-b border-amber-300 text-amber-950 px-4 py-2.5 text-xs">
+        <div class="max-w-7xl mx-auto flex items-start sm:items-center gap-2.5">
+            <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5 sm:mt-0 shrink-0"></i>
+            <p>
+                <b>Catatan Kamera Android:</b> Halaman ini tidak dibuka melalui <b>HTTPS</b> atau <b>localhost</b>. Sebagian browser Android akan memblokir akses kamera langsung. Gunakan <b>Pindai Foto Barcode</b>, input kode/scanner, atau jalankan lewat server HTTPS / aplikasi APK.
+            </p>
+        </div>
+    </div>
+
+    <!-- Notifikasi Toast -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5 sm:space-y-6">
+
+        <!-- Bar Konfigurasi Sesi & Status Koneksi Google Sheets -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+                <div class="lg:col-span-4">
+                    <label for="kegiatanSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                        <i class="fa-solid fa-calendar-check text-emerald-600 mr-1"></i> Kegiatan / Sesi Scan
+                    </label>
+                    <div class="flex gap-2">
+                        <select id="kegiatanSelect" onchange="handleKegiatanSelect()" class="w-1/2 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none">
+                            <option value="Registrasi Kedatangan">Registrasi Kedatangan</option>
+                            <option value="Bimbingan Teknis">Bimbingan Teknis</option>
+                            <option value="Pembagian Atribut &amp; Koper">Pembagian Atribut</option>
+                            <option value="Konsumsi Pagi">Konsumsi Pagi</option>
+                            <option value="Konsumsi Siang">Konsumsi Siang</option>
+                            <option value="Konsumsi Malam">Konsumsi Malam</option>
+                            <option value="Absensi Keberangkatan">Absensi Keberangkatan</option>
+                            <option value="CUSTOM">-- Ketik Manual --</option>
+                        </select>
+                        <input type="text" id="kegiatanInput" value="Registrasi Kedatangan" oninput="handleKegiatanInputChange()" placeholder="Nama sesi..." class="w-1/2 rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none">
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <label for="sheetUrlInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+                            <i class="fa-solid fa-link text-emerald-600 mr-1"></i> URL Google Apps Script (Spreadsheet)
+                        </label>
+                        <span id="connectionBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Terhubung Online</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="url" id="sheetUrlInput" placeholder="https://script.google.com/macros/s/.../exec" oninput="saveSheetUrl()" class="flex-1 min-w-0 rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none">
+                        <button type="button" onclick="testConnection()" id="btnTestConn" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition whitespace-nowrap">Tes Koneksi</button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3 flex items-center justify-between lg:justify-end bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <label for="preventDuplicateToggle" class="flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" id="preventDuplicateToggle" checked="" class="w-4 h-4 accent-emerald-600 rounded cursor-pointer">
+                        <span class="text-xs font-semibold text-slate-700">Cegah Scan Ganda di Sesi Sama</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistik Ringkas -->
+        <section class="space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div class="text-xs sm:text-sm font-semibold text-slate-600">
+                    <i class="fa-solid fa-chart-pie text-emerald-600 mr-1"></i>
+                    Statistik Kehadiran:
+                    <span id="statScopeLabel" class="font-bold text-emerald-800">Sesi Aktif ("Materi Kebijakan")</span>
+                </div>
+                <div class="inline-flex rounded-xl bg-slate-200/80 p-1 self-start sm:self-auto" role="group" aria-label="Mode Statistik">
+                    <button type="button" id="btnStatScopeSession" onclick="setStatScope('session')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-sm transition">
+                        Sesi Aktif
+                    </button>
+                    <button type="button" id="btnStatScopeAll" onclick="setStatScope('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+                        Semua Sesi
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Total Scan</span>
+                        <span class="p-2 rounded-lg bg-emerald-50 text-emerald-600"><i class="fa-solid fa-qrcode"></i></span>
+                    </div>
+                    <p id="statTotal" class="text-2xl font-extrabold text-slate-800 mt-2">0</p>
+                    <p id="statUniqueSubtitle" class="text-[11px] text-slate-400 mt-0.5">0 unik dari 64 petugas</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Ketua (TPHI)</span>
+                        <span class="p-2 rounded-lg bg-blue-50 text-blue-600"><i class="fa-solid fa-user-tie"></i></span>
+                    </div>
+                    <p id="statKetua" class="text-2xl font-extrabold text-blue-700 mt-2">0 <span class="text-xs font-normal text-slate-400">/ 16</span></p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">Ketua Kloter</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Pembimbing</span>
+                        <span class="p-2 rounded-lg bg-purple-50 text-purple-600"><i class="fa-solid fa-kaaba"></i></span>
+                    </div>
+                    <p id="statPembimbing" class="text-2xl font-extrabold text-purple-700 mt-2">0 <span class="text-xs font-normal text-slate-400">/ 16</span></p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">TPIHI Kloter</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Dokter</span>
+                        <span class="p-2 rounded-lg bg-rose-50 text-rose-600"><i class="fa-solid fa-user-doctor"></i></span>
+                    </div>
+                    <p id="statDokter" class="text-2xl font-extrabold text-rose-700 mt-2">0 <span class="text-xs font-normal text-slate-400">/ 16</span></p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">TKHI Dokter</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm col-span-2 sm:col-span-1">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Perawat</span>
+                        <span class="p-2 rounded-lg bg-teal-50 text-teal-600"><i class="fa-solid fa-user-nurse"></i></span>
+                    </div>
+                    <p id="statPerawat" class="text-2xl font-extrabold text-teal-700 mt-2">0 <span class="text-xs font-normal text-slate-400">/ 16</span></p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">TKHI Perawat</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Area Utama: Pemindai & Kartu Hasil Biodata -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- Kolom Kiri: Kamera Scanner, Pindai File & Input Barcode Gun -->
+            <div class="lg:col-span-6 space-y-5">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                        <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-camera text-emerald-600"></i> Pemindai Kamera (Code 128)
+                        </h2>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="cameraSelect" aria-label="Pilih Kamera" onchange="handleCameraChange()" class="hidden rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-medium bg-slate-50 max-w-[165px]"></select>
+                            <button type="button" id="btnToggleTorch" onclick="toggleTorch()" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition" title="Nyalakan / Matikan Lampu Flash">
+                                <i class="fa-solid fa-bolt"></i> <span id="torchLabel">Lampu</span>
+                            </button>
+                            <button type="button" id="btnStartCam" onclick="startCamera()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+                                <i class="fa-solid fa-play"></i> Aktifkan Kamera
+                            </button>
+                            <button type="button" id="btnStopCam" onclick="stopCamera()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition hidden">
+                                <i class="fa-solid fa-stop"></i> Matikan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="relative bg-slate-900 rounded-xl overflow-hidden min-h-[250px] flex items-center justify-center border border-slate-300">
+                        <div id="reader" class="w-full" style="position: relative;"></div>
+                        <div id="laserLine" class="scanner-laser hidden"></div>
+                        <div id="cameraPlaceholder" class="text-center p-5 text-slate-300 space-y-3">
+                            <i class="fa-solid fa-camera text-4xl text-emerald-400"></i>
+                            <div>
+                                <p id="cameraStatusTitle" class="text-sm font-bold text-white">Kamera Tidak Dapat Diakses</p>
+                                <p id="cameraStatusDesc" class="text-xs text-slate-300 mt-1 max-w-xs mx-auto">Pastikan halaman dibuka lewat HTTPS/localhost/APK dan izin kamera diizinkan, atau gunakan Pindai Foto Barcode.</p>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                                <button type="button" id="btnRetryCam" onclick="startCamera()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition cursor-pointer">
+                                    <i class="fa-solid fa-video"></i> Aktifkan Kamera
+                                </button>
+                                <label for="barcodeFileInput" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold shadow transition cursor-pointer">
+                                    <i class="fa-solid fa-image"></i> Pindai Foto Barcode
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                        <span>Tips Android: sejajarkan garis barcode horizontal dengan sinar hijau.</span>
+                        <label for="barcodeFileInput" class="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-800 font-bold cursor-pointer underline">
+                            <i class="fa-solid fa-upload"></i> Pilih / Ambil Foto Barcode
+                        </label>
+                        <input type="file" id="barcodeFileInput" accept="image/*" capture="environment" onchange="handleFileScan(event)" class="hidden">
+                    </div>
+                </div>
+
+                <!-- Mode 2: Scanner USB / Bluetooth Barcode Gun & Input Manual -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-barcode text-emerald-600"></i> Scanner USB / Bluetooth &amp; Input Kode
+                        </h2>
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">Auto-Enter</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-3">Gunakan <b>Barcode Scanner Bluetooth/USB</b> atau ketik kode lalu tekan <b>Enter</b> / tombol <b>Input</b>.</p>
+                    <form onsubmit="handleManualSubmit(event)" class="flex gap-2">
+                        <input type="text" id="manualCodeInput" placeholder="Contoh: TPHI1447H01 atau TKHI2026M01" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" enterkeyhint="done" class="flex-1 min-w-0 rounded-xl border-2 border-emerald-500/40 focus:border-emerald-600 bg-emerald-50/30 px-4 py-3 text-base font-bold uppercase tracking-wider text-slate-900 outline-none">
+                        <button type="submit" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition whitespace-nowrap">
+                            <i class="fa-solid fa-paper-plane mr-1"></i> Input
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Kartu Hasil Biodata Petugas -->
+            <div class="lg:col-span-6">
+                <div id="resultCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 h-full flex flex-col justify-between transition-all">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-4 mb-5">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Hasil Pemindaian Terakhir</span>
+                            <span id="scanSyncStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-circle-check"></i> Terkirim ke Google Sheets</span>
+                        </div>
+
+                        <div id="emptyResultState" class="py-10 sm:py-12 text-center hidden">
+                            <div class="w-20 h-20 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-3xl">
+                                <i class="fa-solid fa-id-card-clip"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-700">Siap Memindai Barcode 128</h3>
+                            <p class="text-sm text-slate-500 max-w-md mx-auto mt-1">Pindai barcode petugas PPIH Kloter untuk menampilkan biodata lengkap secara otomatis dan mengirimkannya ke Google Sheets.</p>
+                        </div>
+
+                        <div id="populatedResultState" class="space-y-5">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <span id="resKategoriBadge" class="inline-block px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wide mb-2 bg-blue-100 text-blue-800">KETUA</span>
+                                    <h3 id="resNama" class="text-xl sm:text-3xl font-extrabold text-slate-900 leading-tight">JAKA BUDIMAN</h3>
+                                    <p id="resTugas" class="text-sm sm:text-base font-semibold text-emerald-700 mt-1">Ketua Kloter (TPHI)</p>
+                                </div>
+                                <div class="bg-slate-900 text-white px-3.5 py-2 rounded-xl text-right shrink-0">
+                                    <span class="block text-[10px] uppercase tracking-widest text-slate-400">Kode Barcode</span>
+                                    <span id="resKode" class="text-sm sm:text-base font-mono font-bold text-emerald-400">TPHI1447H03</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                                <div>
+                                    <span class="block text-[11px] font-bold uppercase text-slate-400">NIP</span>
+                                    <span id="resNip" class="text-sm font-bold text-slate-800 font-mono">198203062009011015</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] font-bold uppercase text-slate-400">Jenis Kelamin</span>
+                                    <span id="resJk" class="text-sm font-bold text-slate-800">Laki-laki</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] font-bold uppercase text-slate-400">Kegiatan / Sesi</span>
+                                    <span id="resKegiatan" class="text-sm font-bold text-emerald-700">Materi Kebijakan</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] font-bold uppercase text-slate-400">Waktu Scan</span>
+                                    <span id="resWaktu" class="text-sm font-bold text-slate-800">14/12/2026 20:42:27</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                        <span>Database Master: <b>64 Petugas Aktif</b></span>
+                        <div class="flex items-center gap-3">
+                            <button type="button" onclick="openBarcodeGeneratorModal()" class="text-teal-700 hover:text-teal-800 font-bold underline">
+                                Generator Barcode 128
+                            </button>
+                            <button type="button" onclick="openDatabaseModal()" class="text-emerald-700 hover:text-emerald-800 font-bold underline">
+                                Daftar 64 Kode →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Riwayat Scan & Sinkronisasi -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-emerald-600"></i> Riwayat Hasil Scan
+                    </h2>
+                    <p class="text-xs text-slate-500">Data tersimpan otomatis di perangkat dan dikirim ke Google Sheets.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="syncAllPending()" id="btnSyncPending" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition"><i class="fa-solid fa-rotate"></i> Sinkronkan Tertunda (<span id="pendingCount">0</span>)</button>
+                    <button type="button" onclick="exportToCsv()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                        <i class="fa-solid fa-file-csv"></i> Unduh Excel / CSV
+                    </button>
+                    <button type="button" onclick="openClearConfirmModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
+                        <i class="fa-solid fa-trash-can"></i> Hapus Riwayat
+                    </button>
+                </div>
+            </div>
+
+            <div class="px-4 sm:px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row gap-2">
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                    <input type="text" id="searchHistoryInput" oninput="renderHistoryTable()" placeholder="Cari nama, kode, NIP, atau sesi kegiatan..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:border-emerald-500 outline-none">
+                </div>
+                <select id="filterKategoriSelect" onchange="renderHistoryTable()" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white font-medium">
+                    <option value="ALL">Semua Kategori</option>
+                    <option value="ketua">Ketua (TPHI)</option>
+                    <option value="pembimbing">Pembimbing (TPIHI)</option>
+                    <option value="Dokter">Dokter (TKHI)</option>
+                    <option value="Perawat">Perawat (TKHI)</option>
+                </select>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100/80 text-slate-600 text-[11px] font-extrabold uppercase tracking-wider border-b border-slate-200">
+                            <th class="py-3 px-4">No</th>
+                            <th class="py-3 px-4">Waktu Scan</th>
+                            <th class="py-3 px-4">Kegiatan / Sesi</th>
+                            <th class="py-3 px-4">Kode</th>
+                            <th class="py-3 px-4">Nama Lengkap</th>
+                            <th class="py-3 px-4">NIP</th>
+                            <th class="py-3 px-4">Jenis Tugas</th>
+                            <th class="py-3 px-4">Status Spreadsheet</th>
+                            <th class="py-3 px-4 text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                    <tr>
+                        <td colspan="9" class="py-10 text-center text-slate-400 text-sm">
+                            Belum ada data pemindaian yang ditampilkan.
+                        </td>
+                    </tr></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL 1: Panduan & Kode Google Apps Script -->
+    <div id="setupModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-emerald-800 text-white flex items-center justify-between">
+                <h3 class="font-bold text-base sm:text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-table"></i> Cara Menghubungkan ke Google Sheets Online
+                </h3>
+                <button type="button" onclick="closeSetupModal()" class="text-white/80 hover:text-white text-xl leading-none px-1">×</button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700">
+                <ol class="list-decimal list-inside space-y-2 bg-emerald-50/70 p-4 rounded-xl border border-emerald-200 text-xs sm:text-sm">
+                    <li>Buka <b>Google Sheets</b> baru di browser Anda (<a href="https://sheets.new" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-bold underline">sheets.new</a>).</li>
+                    <li>Klik menu <b>Ekstensi (Extensions)</b> → <b>Apps Script</b>.</li>
+                    <li>Hapus semua kode yang ada di editor, lalu tempel (paste) kode di bawah ini.</li>
+                    <li>Klik <b>Terapkan (Deploy)</b> → <b>Deployment baru (New deployment)</b>.</li>
+                    <li>Pilih jenis: <b>Aplikasi Web (Web app)</b>. Pada bagian <i>Yang memiliki akses (Who has access)</i> pilih <b>Siapa saja (Anyone)</b>, lalu klik <b>Terapkan</b>.</li>
+                    <li>Salin <b>URL Aplikasi Web</b> yang muncul, lalu tempelkan pada kolom <b>URL Google Apps Script</b> di halaman utama aplikasi ini.</li>
+                </ol>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-bold uppercase text-slate-500">Kode Google Apps Script (Salin &amp; Tempel):</span>
+                        <button type="button" onclick="copyTextWithFallback('appsScriptCodeArea', 'Kode Google Apps Script berhasil disalin!')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                            <i class="fa-solid fa-copy"></i> Salin Kode Script
+                        </button>
+                    </div>
+                    <textarea id="appsScriptCodeArea" readonly="" rows="12" class="w-full font-mono text-xs bg-slate-900 text-emerald-300 p-3.5 rounded-xl border border-slate-700 outline-none">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([
+      "No",
+      "Waktu Scan",
+      "Kegiatan / Sesi",
+      "Kode",
+      "Nama Lengkap",
+      "NIP",
+      "Jenis Kelamin",
+      "Jenis Tugas",
+      "Kategori"
+    ]);
+    sheet.getRange(1, 1, 1, 9).setFontWeight("bold").setBackground("#d1fae5");
+  }
+
+  var data = JSON.parse(e.postData.contents);
+  var noUrut = sheet.getLastRow();
+
+  sheet.appendRow([
+    noUrut,
+    data.timestamp,
+    data.kegiatan,
+    data.kode,
+    data.nama,
+    "'" + data.nip,
+    data.jk,
+    data.tugas,
+    data.kategori
+  ]);
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "success", row: noUrut }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "ok", message: "Koneksi Scanner PPIH Kloter Aktif" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</textarea>
+                </div>
+            </div>
+            <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button type="button" onclick="closeSetupModal()" class="px-5 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold hover:bg-slate-700">Tutup Panduan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Database 64 Petugas & Simulasi Scan -->
+    <div id="databaseModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-slate-800 text-white flex items-center justify-between">
+                <h3 class="font-bold text-base sm:text-lg">Master Database 64 Petugas PPIH Kloter</h3>
+                <button type="button" onclick="closeDatabaseModal()" class="text-white/80 hover:text-white text-xl leading-none px-1">×</button>
+            </div>
+            <div class="p-4 border-b border-slate-200 bg-slate-50">
+                <input type="text" id="searchMasterInput" oninput="renderMasterTable()" placeholder="Cari kode atau nama petugas untuk simulasi scan..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none">
+            </div>
+            <div class="overflow-y-auto flex-1">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead class="bg-slate-100 sticky top-0 text-slate-600 text-[11px] uppercase font-bold">
+                        <tr>
+                            <th class="py-2.5 px-4">Kode</th>
+                            <th class="py-2.5 px-4">Nama</th>
+                            <th class="py-2.5 px-4">NIP</th>
+                            <th class="py-2.5 px-4">Jenis Tugas</th>
+                            <th class="py-2.5 px-4 text-center">Simulasi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="masterTableBody" class="divide-y divide-slate-100">
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPHI1447H01</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">MOCH. SIROJUDIN</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197907252009121004</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Ketua Kloter (TPHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPHI1447H01')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPHI1447H02</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">MARDIAH</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">198011082011012006</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Ketua Kloter (TPHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPHI1447H02')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPHI1447H03</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">JAKA BUDIMAN</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">198203062009011015</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Ketua Kloter (TPHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPHI1447H03')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPHI1447H04</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">M BAKRI</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">199305142025211010</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Ketua Kloter (TPHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPHI1447H04')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPHI1447H05</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">ISKANDAR</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197906142005011006</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Ketua Kloter (TPHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPHI1447H05')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPHI1447H06</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">MUNIROH</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197507212005012005</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Ketua Kloter (TPHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPHI1447H06')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPHI1447H07</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">SAIFUDIN ZUHRI</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197411072006041002</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Ketua Kloter (TPHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPHI1447H07')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPHI1447H08</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">SOERYA WIRAWAN</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197912222005011003</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Ketua Kloter (TPHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPHI1447H08')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPHI1447H09</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">MUHAMMAD DHAFIR</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197006062001121001</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Ketua Kloter (TPHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPHI1447H09')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPHI1447H10</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">SILAHUDIN</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197008241997031002</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Ketua Kloter (TPHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPHI1447H10')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPHI1447H11</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">MUHAMMAD SAMAHI</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197002042007011040</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Ketua Kloter (TPHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPHI1447H11')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPHI1447H12</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">MUHAMMAD AMIN</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197905092011011005</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Ketua Kloter (TPHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPHI1447H12')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPHI1447H13</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">YUNISMAWATI</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197302022006042001</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Ketua Kloter (TPHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPHI1447H13')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPHI1447H14</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">NELSON</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197002222005011006</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Ketua Kloter (TPHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPHI1447H14')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPHI1447H15</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">FAHRURROZI</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">196910232003121001</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Ketua Kloter (TPHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPHI1447H15')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPHI1447H16</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">HASMARYATI</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197603152003122001</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Ketua Kloter (TPHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPHI1447H16')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPIHI2027M01</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">UJANG JAMHARI</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197402242000031001</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-100 text-purple-800">Pembimbing Ibadah Kloter (TPIHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPIHI2027M01')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPIHI2027M02</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">MAHMUDAN</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">198508032009011004</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-100 text-purple-800">Pembimbing Ibadah Kloter (TPIHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPIHI2027M02')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPIHI2027M03</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">NETY HERAWATI</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">198104012003122002</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-100 text-purple-800">Pembimbing Ibadah Kloter (TPIHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPIHI2027M03')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPIHI2027M04</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">ABD. MUIS</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197210022006041002</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-100 text-purple-800">Pembimbing Ibadah Kloter (TPIHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPIHI2027M04')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPIHI2027M05</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">PATMAWATI</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197607192014112001</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-100 text-purple-800">Pembimbing Ibadah Kloter (TPIHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPIHI2027M05')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPIHI2027M06</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">KUWAT SUMARNO</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">-</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-100 text-purple-800">Pembimbing Ibadah Kloter (TPIHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPIHI2027M06')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPIHI2027M07</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">FIKRI SETIAWAN</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197904052005011010</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-100 text-purple-800">Pembimbing Ibadah Kloter (TPIHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPIHI2027M07')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPIHI2027M08</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">GANDA RIAWAN</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">198202052002121001</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-100 text-purple-800">Pembimbing Ibadah Kloter (TPIHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPIHI2027M08')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPIHI2027M09</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">FIRDAUS</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">1971121420006041001</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-100 text-purple-800">Pembimbing Ibadah Kloter (TPIHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPIHI2027M09')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPIHI2027M10</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">NANANG SUHERMAN</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197405082003121004</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-100 text-purple-800">Pembimbing Ibadah Kloter (TPIHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPIHI2027M10')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPIHI2027M11</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">SYAKIR SATRIADY</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197806262006041020</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-100 text-purple-800">Pembimbing Ibadah Kloter (TPIHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPIHI2027M11')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPIHI2027M12</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">MUHAMMAD HUSNI</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">-</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-100 text-purple-800">Pembimbing Ibadah Kloter (TPIHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPIHI2027M12')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPIHI2027M13</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">A. MIRWAN CHANIAGO</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">-</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-100 text-purple-800">Pembimbing Ibadah Kloter (TPIHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPIHI2027M13')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPIHI2027M14</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">MARZUKI</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">198212092011011004</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-100 text-purple-800">Pembimbing Ibadah Kloter (TPIHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPIHI2027M14')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPIHI2027M15</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">EMILIYA</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197302262007102002</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-100 text-purple-800">Pembimbing Ibadah Kloter (TPIHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPIHI2027M15')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TPIHI2027M16</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">AGUS SADIMIN</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197108172003121002</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-100 text-purple-800">Pembimbing Ibadah Kloter (TPIHI)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TPIHI2027M16')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TKHI2026M01</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">NYIMAS FEBY AINUN NAMIROH</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">30240502</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">TKHI (Dokter Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TKHI2026M01')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TKHI2026M02</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">MITRA AIDINA</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">199504192024212037</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">TKHI (Dokter Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TKHI2026M02')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TKHI2026M03</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">MUTIA MILIDIAH</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">199309152019022009</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">TKHI (Dokter Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TKHI2026M03')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TKHI2026M04</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">RAHMAT M. USMAN</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">199702122024211015</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">TKHI (Dokter Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TKHI2026M04')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TKHI2026M05</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">FADEL MUHAMMAD</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">199507212025041004</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">TKHI (Dokter Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TKHI2026M05')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TKHI2026M06</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">M ANDRI JUNAIDI</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">198308062009041003</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">TKHI (Dokter Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TKHI2026M06')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TKHI2026M07</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">AYU RISKY FITRIAWAN</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">199309022022032011</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">TKHI (Dokter Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TKHI2026M07')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TKHI2026M08</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">SHINTA ANGGRAINI</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">198903302019032003</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">TKHI (Dokter Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TKHI2026M08')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TKHI2026M09</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">ROSTIKA FAJRASTUTI</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">199507302024212024</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">TKHI (Dokter Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TKHI2026M09')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TKHI2026M10</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">JOGINTA MUHARLI HAKIM LUBIS</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">198210182010011004</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">TKHI (Dokter Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TKHI2026M10')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TKHI2026M11</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">MELY OKTHORA</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">198810302015042002</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">TKHI (Dokter Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TKHI2026M11')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TKHI2026M12</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">KMS YUDHA RACHMANA</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">199006212019021002</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">TKHI (Dokter Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TKHI2026M12')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TKHI2026M13</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">M. CAHYA RIADI SUCIPTO</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">199303262019021004</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">TKHI (Dokter Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TKHI2026M13')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TKHI2026M14</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">HENRI AZIS</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">198412012009031002</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">TKHI (Dokter Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TKHI2026M14')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TKHI2026M15</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">CILVINA WULANDARI</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">199001072023212002</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">TKHI (Dokter Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TKHI2026M15')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">TKHI2026M16</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">ZULFIKAR NOOR NALENDRA</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">199209012019021003</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">TKHI (Dokter Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('TKHI2026M16')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">1TKHI2026M01</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">RIKA OKTARINA</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">199210182014032001</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800">TKHI (Perawat Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('1TKHI2026M01')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">1TKHI2026M02</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">EVA NILAM PERMATA</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">198608272010122006</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800">TKHI (Perawat Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('1TKHI2026M02')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">1TKHI2026M03</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">TUTI WIJAYANTI</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">199007152019022002</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800">TKHI (Perawat Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('1TKHI2026M03')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">1TKHI2026M04</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">AGUS WISUDAWAN</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">198408282014021003</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800">TKHI (Perawat Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('1TKHI2026M04')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">1TKHI2026M05</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">MEWA NIHANDA</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">199102142015032003</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800">TKHI (Perawat Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('1TKHI2026M05')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">1TKHI2026M06</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">DONI ISSANDRA</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">199306102015031001</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800">TKHI (Perawat Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('1TKHI2026M06')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">1TKHI2026M07</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">WIDYAWATI</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197803012003122006</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800">TKHI (Perawat Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('1TKHI2026M07')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">1TKHI2026M08</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">TANTI NURHASANAH</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">199201102020122012</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800">TKHI (Perawat Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('1TKHI2026M08')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">1TKHI2026M09</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">ANJULMI FIZNA</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">198608232012122002</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800">TKHI (Perawat Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('1TKHI2026M09')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">1TKHI2026M10</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">YULI FITRIANI</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">198107152003122005</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800">TKHI (Perawat Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('1TKHI2026M10')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">1TKHI2026M11</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">RISDAYANTI RAHARJENG</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">199311162019022004</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800">TKHI (Perawat Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('1TKHI2026M11')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">1TKHI2026M12</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">NIA RUSPIANA</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">198712222010012005</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800">TKHI (Perawat Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('1TKHI2026M12')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">1TKHI2026M13</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">KURIYA</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">197804052007012019</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800">TKHI (Perawat Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('1TKHI2026M13')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">1TKHI2026M14</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">DIAN MARLIANTY</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">198403072014072002</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800">TKHI (Perawat Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('1TKHI2026M14')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">1TKHI2026M15</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">YAN AKHADIANA</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">198101252005012007</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800">TKHI (Perawat Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('1TKHI2026M15')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">1TKHI2026M16</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">JUNIARTI</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">199106172014022002</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800">TKHI (Perawat Kloter)</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('1TKHI2026M16')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+                </table>
+            </div>
+            <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button type="button" onclick="closeDatabaseModal()" class="px-5 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Konfirmasi Hapus Riwayat -->
+    <div id="clearConfirmModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center gap-3 text-rose-600 mb-3">
+                <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+                <h3 class="font-bold text-lg text-slate-800">Hapus Semua Riwayat Lokal?</h3>
+            </div>
+            <p class="text-sm text-slate-600 mb-5">Tindakan ini akan menghapus daftar riwayat scan yang tersimpan di perangkat ini. Data yang sudah masuk ke Google Sheets online tetap aman.</p>
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeClearConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
+                <button type="button" onclick="confirmClearHistory()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Ya, Hapus Riwayat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: Generator Barcode Code 128 Petugas -->
+    <div id="barcodeGeneratorModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-teal-800 text-white flex items-center justify-between">
+                <h3 class="font-bold text-base sm:text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-barcode"></i> Generator Barcode Code 128 Petugas
+                </h3>
+                <button type="button" onclick="closeBarcodeGeneratorModal()" class="text-white/80 hover:text-white text-xl leading-none px-1">×</button>
+            </div>
+            <div class="p-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between">
+                <select id="barcodeCategoryFilter" onchange="renderBarcodeCards()" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white font-semibold">
+                    <option value="ALL">Semua (64 Petugas)</option>
+                    <option value="ketua">Ketua (TPHI)</option>
+                    <option value="pembimbing">Pembimbing (TPIHI)</option>
+                    <option value="Dokter">Dokter (TKHI)</option>
+                    <option value="Perawat">Perawat (TKHI)</option>
+                </select>
+                <button type="button" onclick="window.print()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold">
+                    <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
+                </button>
+            </div>
+            <div id="barcodePrintArea" class="p-4 overflow-y-auto flex-1 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 bg-slate-50/60"></div>
+            <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button type="button" onclick="closeBarcodeGeneratorModal()" class="px-5 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: Konfigurasi Capacitor Android -->
+    <div id="androidCapModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <h3 class="font-bold text-base sm:text-lg flex items-center gap-2">
+                    <i class="fa-brands fa-android text-emerald-400"></i> Paket Konfigurasi Capacitor Android
+                </h3>
+                <button type="button" onclick="closeAndroidCapModal()" class="text-white/80 hover:text-white text-xl leading-none px-1">×</button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-700">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-1.5">
+                    <p class="font-bold text-emerald-900">Ringkasan Perintah Build APK (letakkan file HTML di folder <code>www/index.html</code>):</p>
+                    <p class="font-mono text-xs bg-white px-3 py-2 rounded-lg border border-emerald-200">npm install &amp;&amp; npx cap add android &amp;&amp; npx cap sync android &amp;&amp; npx cap open android</p>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-bold text-slate-700">1. package.json</span>
+                        <button type="button" onclick="copyTextWithFallback('capPackageJson', 'package.json disalin!')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs font-bold">Salin</button>
+                    </div>
+                    <textarea id="capPackageJson" readonly="" rows="7" class="w-full font-mono text-xs bg-slate-900 text-emerald-300 p-3 rounded-xl">{
+  "name": "ppih-scanner-android",
+  "version": "1.0.0",
+  "scripts": {
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/android": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  }
+}</textarea>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-bold text-slate-700">2. capacitor.config.json</span>
+                        <button type="button" onclick="copyTextWithFallback('capConfigJson', 'capacitor.config.json disalin!')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs font-bold">Salin</button>
+                    </div>
+                    <textarea id="capConfigJson" readonly="" rows="7" class="w-full font-mono text-xs bg-slate-900 text-emerald-300 p-3 rounded-xl">{
+  "appId": "id.go.ppih.scanner128",
+  "appName": "Scanner PPIH 1448H",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}</textarea>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-bold text-slate-700">3. Izin AndroidManifest.xml</span>
+                        <button type="button" onclick="copyTextWithFallback('capManifestXml', 'Izin AndroidManifest.xml disalin!')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs font-bold">Salin</button>
+                    </div>
+                    <textarea id="capManifestXml" readonly="" rows="5" class="w-full font-mono text-xs bg-slate-900 text-emerald-300 p-3 rounded-xl">&lt;uses-permission android:name="android.permission.CAMERA" /&gt;
+&lt;uses-permission android:name="android.permission.INTERNET" /&gt;
+&lt;uses-feature android:name="android.hardware.camera" android:required="false" /&gt;
+&lt;uses-feature android:name="android.hardware.camera.autofocus" android:required="false" /&gt;</textarea>
+                </div>
+            </div>
+            <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button type="button" onclick="closeAndroidCapModal()" class="px-5 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const MASTER_DATA = [
+            {"kode": "TPHI1447H01", "nama": "MOCH. SIROJUDIN", "nip": "197907252009121004", "jk": "Laki-laki", "tugas": "Ketua Kloter (TPHI)", "kategori": "ketua"},
+            {"kode": "TPHI1447H02", "nama": "MARDIAH", "nip": "198011082011012006", "jk": "Perempuan", "tugas": "Ketua Kloter (TPHI)", "kategori": "ketua"},
+            {"kode": "TPHI1447H03", "nama": "JAKA BUDIMAN", "nip": "198203062009011015", "jk": "Laki-laki", "tugas": "Ketua Kloter (TPHI)", "kategori": "ketua"},
+            {"kode": "TPHI1447H04", "nama": "M BAKRI", "nip": "199305142025211010", "jk": "Laki-laki", "tugas": "Ketua Kloter (TPHI)", "kategori": "ketua"},
+            {"kode": "TPHI1447H05", "nama": "ISKANDAR", "nip": "197906142005011006", "jk": "Laki-laki", "tugas": "Ketua Kloter (TPHI)", "kategori": "ketua"},
+            {"kode": "TPHI1447H06", "nama": "MUNIROH", "nip": "197507212005012005", "jk": "Perempuan", "tugas": "Ketua Kloter (TPHI)", "kategori": "ketua"},
+            {"kode": "TPHI1447H07", "nama": "SAIFUDIN ZUHRI", "nip": "197411072006041002", "jk": "Laki-laki", "tugas": "Ketua Kloter (TPHI)", "kategori": "ketua"},
+            {"kode": "TPHI1447H08", "nama": "SOERYA WIRAWAN", "nip": "197912222005011003", "jk": "Laki-laki", "tugas": "Ketua Kloter (TPHI)", "kategori": "ketua"},
+            {"kode": "TPHI1447H09", "nama": "MUHAMMAD DHAFIR", "nip": "197006062001121001", "jk": "Laki-laki", "tugas": "Ketua Kloter (TPHI)", "kategori": "ketua"},
+            {"kode": "TPHI1447H10", "nama": "SILAHUDIN", "nip": "197008241997031002", "jk": "Laki-laki", "tugas": "Ketua Kloter (TPHI)", "kategori": "ketua"},
+            {"kode": "TPHI1447H11", "nama": "MUHAMMAD SAMAHI", "nip": "197002042007011040", "jk": "Laki-laki", "tugas": "Ketua Kloter (TPHI)", "kategori": "ketua"},
+            {"kode": "TPHI1447H12", "nama": "MUHAMMAD AMIN", "nip": "197905092011011005", "jk": "Laki-laki", "tugas": "Ketua Kloter (TPHI)", "kategori": "ketua"},
+            {"kode": "TPHI1447H13", "nama": "YUNISMAWATI", "nip": "197302022006042001", "jk": "Perempuan", "tugas": "Ketua Kloter (TPHI)", "kategori": "ketua"},
+            {"kode": "TPHI1447H14", "nama": "NELSON", "nip": "197002222005011006", "jk": "Laki-laki", "tugas": "Ketua Kloter (TPHI)", "kategori": "ketua"},
+            {"kode": "TPHI1447H15", "nama": "FAHRURROZI", "nip": "196910232003121001", "jk": "Laki-laki", "tugas": "Ketua Kloter (TPHI)", "kategori": "ketua"},
+            {"kode": "TPHI1447H16", "nama": "HASMARYATI", "nip": "197603152003122001", "jk": "Perempuan", "tugas": "Ketua Kloter (TPHI)", "kategori": "ketua"},
+            {"kode": "TPIHI2027M01", "nama": "UJANG JAMHARI", "nip": "197402242000031001", "jk": "Perempuan", "tugas": "Pembimbing Ibadah Kloter (TPIHI)", "kategori": "pembimbing"},
+            {"kode": "TPIHI2027M02", "nama": "MAHMUDAN", "nip": "198508032009011004", "jk": "Laki-laki", "tugas": "Pembimbing Ibadah Kloter (TPIHI)", "kategori": "pembimbing"},
+            {"kode": "TPIHI2027M03", "nama": "NETY HERAWATI", "nip": "198104012003122002", "jk": "Perempuan", "tugas": "Pembimbing Ibadah Kloter (TPIHI)", "kategori": "pembimbing"},
+            {"kode": "TPIHI2027M04", "nama": "ABD. MUIS", "nip": "197210022006041002", "jk": "Laki-laki", "tugas": "Pembimbing Ibadah Kloter (TPIHI)", "kategori": "pembimbing"},
+            {"kode": "TPIHI2027M05", "nama": "PATMAWATI", "nip": "197607192014112001", "jk": "Perempuan", "tugas": "Pembimbing Ibadah Kloter (TPIHI)", "kategori": "pembimbing"},
+            {"kode": "TPIHI2027M06", "nama": "KUWAT SUMARNO", "nip": "-", "jk": "Laki-laki", "tugas": "Pembimbing Ibadah Kloter (TPIHI)", "kategori": "pembimbing"},
+            {"kode": "TPIHI2027M07", "nama": "FIKRI SETIAWAN", "nip": "197904052005011010", "jk": "Laki-laki", "tugas": "Pembimbing Ibadah Kloter (TPIHI)", "kategori": "pembimbing"},
+            {"kode": "TPIHI2027M08", "nama": "GANDA RIAWAN", "nip": "198202052002121001", "jk": "Laki-laki", "tugas": "Pembimbing Ibadah Kloter (TPIHI)", "kategori": "pembimbing"},
+            {"kode": "TPIHI2027M09", "nama": "FIRDAUS", "nip": "1971121420006041001", "jk": "Laki-laki", "tugas": "Pembimbing Ibadah Kloter (TPIHI)", "kategori": "pembimbing"},
+            {"kode": "TPIHI2027M10", "nama": "NANANG SUHERMAN", "nip": "197405082003121004", "jk": "Laki-laki", "tugas": "Pembimbing Ibadah Kloter (TPIHI)", "kategori": "pembimbing"},
+            {"kode": "TPIHI2027M11", "nama": "SYAKIR SATRIADY", "nip": "197806262006041020", "jk": "Laki-laki", "tugas": "Pembimbing Ibadah Kloter (TPIHI)", "kategori": "pembimbing"},
+            {"kode": "TPIHI2027M12", "nama": "MUHAMMAD HUSNI", "nip": "-", "jk": "Laki-laki", "tugas": "Pembimbing Ibadah Kloter (TPIHI)", "kategori": "pembimbing"},
+            {"kode": "TPIHI2027M13", "nama": "A. MIRWAN CHANIAGO", "nip": "-", "jk": "Laki-laki", "tugas": "Pembimbing Ibadah Kloter (TPIHI)", "kategori": "pembimbing"},
+            {"kode": "TPIHI2027M14", "nama": "MARZUKI", "nip": "198212092011011004", "jk": "Laki-laki", "tugas": "Pembimbing Ibadah Kloter (TPIHI)", "kategori": "pembimbing"},
+            {"kode": "TPIHI2027M15", "nama": "EMILIYA", "nip": "197302262007102002", "jk": "Perempuan", "tugas": "Pembimbing Ibadah Kloter (TPIHI)", "kategori": "pembimbing"},
+            {"kode": "TPIHI2027M16", "nama": "AGUS SADIMIN", "nip": "197108172003121002", "jk": "Laki-laki", "tugas": "Pembimbing Ibadah Kloter (TPIHI)", "kategori": "pembimbing"},
+            {"kode": "TKHI2026M01", "nama": "NYIMAS FEBY AINUN NAMIROH", "nip": "30240502", "jk": "Perempuan", "tugas": "TKHI (Dokter Kloter)", "kategori": "Dokter"},
+            {"kode": "TKHI2026M02", "nama": "MITRA AIDINA", "nip": "199504192024212037", "jk": "Perempuan", "tugas": "TKHI (Dokter Kloter)", "kategori": "Dokter"},
+            {"kode": "TKHI2026M03", "nama": "MUTIA MILIDIAH", "nip": "199309152019022009", "jk": "Perempuan", "tugas": "TKHI (Dokter Kloter)", "kategori": "Dokter"},
+            {"kode": "TKHI2026M04", "nama": "RAHMAT M. USMAN", "nip": "199702122024211015", "jk": "Laki-laki", "tugas": "TKHI (Dokter Kloter)", "kategori": "Dokter"},
+            {"kode": "TKHI2026M05", "nama": "FADEL MUHAMMAD", "nip": "199507212025041004", "jk": "Laki-laki", "tugas": "TKHI (Dokter Kloter)", "kategori": "Dokter"},
+            {"kode": "TKHI2026M06", "nama": "M ANDRI JUNAIDI", "nip": "198308062009041003", "jk": "Laki-laki", "tugas": "TKHI (Dokter Kloter)", "kategori": "Dokter"},
+            {"kode": "TKHI2026M07", "nama": "AYU RISKY FITRIAWAN", "nip": "199309022022032011", "jk": "Perempuan", "tugas": "TKHI (Dokter Kloter)", "kategori": "Dokter"},
+            {"kode": "TKHI2026M08", "nama": "SHINTA ANGGRAINI", "nip": "198903302019032003", "jk": "Perempuan", "tugas": "TKHI (Dokter Kloter)", "kategori": "Dokter"},
+            {"kode": "TKHI2026M09", "nama": "ROSTIKA FAJRASTUTI", "nip": "199507302024212024", "jk": "Perempuan", "tugas": "TKHI (Dokter Kloter)", "kategori": "Dokter"},
+            {"kode": "TKHI2026M10", "nama": "JOGINTA MUHARLI HAKIM LUBIS", "nip": "198210182010011004", "jk": "Laki-laki", "tugas": "TKHI (Dokter Kloter)", "kategori": "Dokter"},
+            {"kode": "TKHI2026M11", "nama": "MELY OKTHORA", "nip": "198810302015042002", "jk": "Perempuan", "tugas": "TKHI (Dokter Kloter)", "kategori": "Dokter"},
+            {"kode": "TKHI2026M12", "nama": "KMS YUDHA RACHMANA", "nip": "199006212019021002", "jk": "Laki-laki", "tugas": "TKHI (Dokter Kloter)", "kategori": "Dokter"},
+            {"kode": "TKHI2026M13", "nama": "M. CAHYA RIADI SUCIPTO", "nip": "199303262019021004", "jk": "Laki-laki", "tugas": "TKHI (Dokter Kloter)", "kategori": "Dokter"},
+            {"kode": "TKHI2026M14", "nama": "HENRI AZIS", "nip": "198412012009031002", "jk": "Laki-laki", "tugas": "TKHI (Dokter Kloter)", "kategori": "Dokter"},
+            {"kode": "TKHI2026M15", "nama": "CILVINA WULANDARI", "nip": "199001072023212002", "jk": "Perempuan", "tugas": "TKHI (Dokter Kloter)", "kategori": "Dokter"},
+            {"kode": "TKHI2026M16", "nama": "ZULFIKAR NOOR NALENDRA", "nip": "199209012019021003", "jk": "Laki-laki", "tugas": "TKHI (Dokter Kloter)", "kategori": "Dokter"},
+            {"kode": "1TKHI2026M01", "nama": "RIKA OKTARINA", "nip": "199210182014032001", "jk": "Perempuan", "tugas": "TKHI (Perawat Kloter)", "kategori": "Perawat"},
+            {"kode": "1TKHI2026M02", "nama": "EVA NILAM PERMATA", "nip": "198608272010122006", "jk": "Perempuan", "tugas": "TKHI (Perawat Kloter)", "kategori": "Perawat"},
+            {"kode": "1TKHI2026M03", "nama": "TUTI WIJAYANTI", "nip": "199007152019022002", "jk": "Perempuan", "tugas": "TKHI (Perawat Kloter)", "kategori": "Perawat"},
+            {"kode": "1TKHI2026M04", "nama": "AGUS WISUDAWAN", "nip": "198408282014021003", "jk": "Laki-laki", "tugas": "TKHI (Perawat Kloter)", "kategori": "Perawat"},
+            {"kode": "1TKHI2026M05", "nama": "MEWA NIHANDA", "nip": "199102142015032003", "jk": "Perempuan", "tugas": "TKHI (Perawat Kloter)", "kategori": "Perawat"},
+            {"kode": "1TKHI2026M06", "nama": "DONI ISSANDRA", "nip": "199306102015031001", "jk": "Laki-laki", "tugas": "TKHI (Perawat Kloter)", "kategori": "Perawat"},
+            {"kode": "1TKHI2026M07", "nama": "WIDYAWATI", "nip": "197803012003122006", "jk": "Perempuan", "tugas": "TKHI (Perawat Kloter)", "kategori": "Perawat"},
+            {"kode": "1TKHI2026M08", "nama": "TANTI NURHASANAH", "nip": "199201102020122012", "jk": "Perempuan", "tugas": "TKHI (Perawat Kloter)", "kategori": "Perawat"},
+            {"kode": "1TKHI2026M09", "nama": "ANJULMI FIZNA", "nip": "198608232012122002", "jk": "Perempuan", "tugas": "TKHI (Perawat Kloter)", "kategori": "Perawat"},
+            {"kode": "1TKHI2026M10", "nama": "YULI FITRIANI", "nip": "198107152003122005", "jk": "Perempuan", "tugas": "TKHI (Perawat Kloter)", "kategori": "Perawat"},
+            {"kode": "1TKHI2026M11", "nama": "RISDAYANTI RAHARJENG", "nip": "199311162019022004", "jk": "Perempuan", "tugas": "TKHI (Perawat Kloter)", "kategori": "Perawat"},
+            {"kode": "1TKHI2026M12", "nama": "NIA RUSPIANA", "nip": "198712222010012005", "jk": "Perempuan", "tugas": "TKHI (Perawat Kloter)", "kategori": "Perawat"},
+            {"kode": "1TKHI2026M13", "nama": "KURIYA", "nip": "197804052007012019", "jk": "Perempuan", "tugas": "TKHI (Perawat Kloter)", "kategori": "Perawat"},
+            {"kode": "1TKHI2026M14", "nama": "DIAN MARLIANTY", "nip": "198403072014072002", "jk": "Perempuan", "tugas": "TKHI (Perawat Kloter)", "kategori": "Perawat"},
+            {"kode": "1TKHI2026M15", "nama": "YAN AKHADIANA", "nip": "198101252005012007", "jk": "Perempuan", "tugas": "TKHI (Perawat Kloter)", "kategori": "Perawat"},
+            {"kode": "1TKHI2026M16", "nama": "JUNIARTI", "nip": "199106172014022002", "jk": "Laki-laki", "tugas": "TKHI (Perawat Kloter)", "kategori": "Perawat"}
+        ];
+
+        const MASTER_MAP = {};
+        MASTER_DATA.forEach(item => {
+            MASTER_MAP[item.kode.toUpperCase()] = item;
+        });
+
+        const STORAGE_KEY_LOGS = 'ppih_kloter_1448_scan_logs';
+        const STORAGE_KEY_URL = 'ppih_kloter_1448_sheet_url';
+        const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+        let scanLogs = [];
+        let statScope = 'session';
+        let html5QrCode = null;
+        let isScanningCamera = false;
+        let torchEnabled = false;
+        let lastScannedCode = '';
+        let lastScannedTime = 0;
+        let sharedAudioCtx = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedUrl = localStorage.getItem(STORAGE_KEY_URL) || '';
+            document.getElementById('sheetUrlInput').value = savedUrl;
+            updateConnectionBadge(savedUrl ? 'configured' : 'unconfigured');
+
+            checkSecureContextForAndroid();
+            updateNetworkStatusUI();
+
+            try {
+                const rawLogs = localStorage.getItem(STORAGE_KEY_LOGS);
+                if (rawLogs) {
+                    const parsed = JSON.parse(rawLogs);
+                    scanLogs = Array.isArray(parsed) ? parsed : [];
+                }
+            } catch (e) {
+                scanLogs = [];
+            }
+
+            updateStatistics();
+            renderHistoryTable();
+            renderMasterTable();
+
+            if (!isMobileDevice) {
+                document.getElementById('manualCodeInput').focus();
+            }
+
+            document.addEventListener('keydown', handleGlobalBarcodeGunFocus);
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+            window.addEventListener('online', handleNetworkOnline);
+            window.addEventListener('offline', updateNetworkStatusUI);
+        });
+
+        function checkSecureContextForAndroid() {
+            const banner = document.getElementById('insecureContextBanner');
+            if (!banner) return;
+            const isSecure = window.isSecureContext || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+            if (!isSecure && isMobileDevice) {
+                banner.classList.remove('hidden');
+            }
+        }
+
+        function updateNetworkStatusUI() {
+            const online = navigator.onLine !== false;
+            const setPill = (dotId, textId) => {
+                const dot = document.getElementById(dotId);
+                const txt = document.getElementById(textId);
+                if (dot) dot.className = `w-2 h-2 rounded-full ${online ? 'bg-emerald-400' : 'bg-amber-400'}`;
+                if (txt) txt.textContent = online ? 'Online' : 'Offline';
+            };
+            setPill('networkDot', 'networkText');
+            setPill('networkDotDesktop', 'networkTextDesktop');
+        }
+
+        async function handleNetworkOnline() {
+            updateNetworkStatusUI();
+            const pendingCount = scanLogs.filter(l => l.syncStatus !== 'synced').length;
+            const sheetUrl = document.getElementById('sheetUrlInput').value.trim();
+            if (pendingCount > 0 && sheetUrl) {
+                showToast('Koneksi kembali online. Menyinkronkan data tertunda...', 'info');
+                await syncAllPending();
+            }
+        }
+
+        async function handleVisibilityChange() {
+            if (document.hidden && isScanningCamera) {
+                await stopCamera();
+            }
+        }
+
+        function handleGlobalBarcodeGunFocus(e) {
+            if (isMobileDevice) return;
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            const active = document.activeElement;
+            const tag = active ? active.tagName.toLowerCase() : '';
+            const isTypingField = tag === 'input' || tag === 'textarea' || tag === 'select' || (active && active.isContentEditable);
+            const anyModalOpen = !document.getElementById('setupModal').classList.contains('hidden') ||
+                !document.getElementById('databaseModal').classList.contains('hidden') ||
+                !document.getElementById('clearConfirmModal').classList.contains('hidden') ||
+                !document.getElementById('barcodeGeneratorModal').classList.contains('hidden') ||
+                !document.getElementById('androidCapModal').classList.contains('hidden');
+
+            if (isTypingField || anyModalOpen) return;
+
+            if (e.key && e.key.length === 1) {
+                document.getElementById('manualCodeInput').focus();
+            }
+        }
+
+        function playBeep(type = 'success') {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                if (!sharedAudioCtx) {
+                    sharedAudioCtx = new AudioCtx();
+                }
+                if (sharedAudioCtx.state === 'suspended') {
+                    sharedAudioCtx.resume().catch(() => {});
+                }
+                const ctx = sharedAudioCtx;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'success') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(880, ctx.currentTime);
+                    osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.22, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.22);
+                } else {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.22, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.35);
+                }
+            } catch (err) {}
+        }
+
+        function createScannerInstance() {
+            const formats = typeof Html5QrcodeSupportedFormats !== 'undefined'
+                ? [Html5QrcodeSupportedFormats.CODE_128]
+                : undefined;
+            return new Html5Qrcode('reader', formats ? {
+                formatsToSupport: formats,
+                useBarCodeDetectorIfSupported: true,
+                verbose: false
+            } : {
+                useBarCodeDetectorIfSupported: true,
+                verbose: false
+            });
+        }
+
+        async function disposeScannerInstance() {
+            if (html5QrCode) {
+                try {
+                    if (isScanningCamera) {
+                        await html5QrCode.stop();
+                    }
+                } catch (e) {}
+                try {
+                    html5QrCode.clear();
+                } catch (e) {}
+                html5QrCode = null;
+            }
+            isScanningCamera = false;
+            torchEnabled = false;
+            updateTorchButton(false, false);
+        }
+
+        function onCameraDecoded(decodedText) {
+            const cleaned = String(decodedText || '').trim();
+            if (!cleaned) return;
+            const now = Date.now();
+            if (cleaned === lastScannedCode && (now - lastScannedTime) < 2500) {
+                return;
+            }
+            lastScannedCode = cleaned;
+            lastScannedTime = now;
+            if (navigator.vibrate) {
+                try { navigator.vibrate(100); } catch (e) {}
+            }
+            processScannedCode(cleaned);
+        }
+
+        async function populateCameraDropdown(preferredDeviceId = '') {
+            try {
+                const devices = await Html5Qrcode.getCameras();
+                const camSelect = document.getElementById('cameraSelect');
+                if (!devices || devices.length === 0) {
+                    camSelect.classList.add('hidden');
+                    return '';
+                }
+
+                camSelect.innerHTML = devices
+                    .map((d, i) => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.label || 'Kamera ' + (i + 1))}</option>`)
+                    .join('');
+
+                let selectedId = preferredDeviceId;
+                if (!selectedId || !devices.some(d => d.id === selectedId)) {
+                    const backCam = devices.find(d => /back|rear|environment|belakang/i.test(d.label));
+                    selectedId = backCam ? backCam.id : devices[devices.length - 1].id;
+                }
+
+                camSelect.value = selectedId;
+                camSelect.classList.remove('hidden');
+                return selectedId;
+            } catch (e) {
+                return '';
+            }
+        }
+
+        async function startCamera(explicitDeviceId = '') {
+            const titleEl = document.getElementById('cameraStatusTitle');
+            const descEl = document.getElementById('cameraStatusDesc');
+            if (titleEl) titleEl.textContent = 'Menghubungkan ke Kamera...';
+            if (descEl) descEl.textContent = 'Mohon izinkan akses kamera jika Android menampilkan permintaan izin.';
+
+            await disposeScannerInstance();
+
+            if (typeof Html5Qrcode === 'undefined') {
+                if (titleEl) titleEl.textContent = 'Library Scanner Belum Termuat';
+                if (descEl) descEl.textContent = 'Periksa koneksi internet Anda atau gunakan Pindai Foto Barcode / input manual.';
+                showToast('Library html5-qrcode gagal dimuat.', 'error');
+                return;
+            }
+
+            try {
+                html5QrCode = createScannerInstance();
+                const config = {
+                    fps: 15,
+                    qrbox: (viewfinderWidth, viewfinderHeight) => {
+                        const width = Math.min(Math.max(Math.floor(viewfinderWidth * 0.86), 220), 360);
+                        const height = Math.min(Math.max(Math.floor(viewfinderHeight * 0.42), 90), 135);
+                        return { width, height };
+                    },
+                    aspectRatio: 1.777778
+                };
+
+                const cameraTarget = explicitDeviceId ? explicitDeviceId : { facingMode: 'environment' };
+                await html5QrCode.start(cameraTarget, config, onCameraDecoded, () => {});
+
+                isScanningCamera = true;
+                document.getElementById('cameraPlaceholder').classList.add('hidden');
+                document.getElementById('laserLine').classList.remove('hidden');
+                document.getElementById('btnStartCam').classList.add('hidden');
+                document.getElementById('btnStopCam').classList.remove('hidden');
+
+                let activeDeviceId = explicitDeviceId;
+                try {
+                    const videoTrack = getActiveVideoTrack();
+                    if (videoTrack && typeof videoTrack.applyConstraints === 'function') {
+                        try {
+                            await videoTrack.applyConstraints({ focusMode: 'continuous' });
+                        } catch (focusErr) {}
+                    }
+                    const settings = videoTrack && videoTrack.getSettings ? videoTrack.getSettings() : null;
+                    if (settings && settings.deviceId) {
+                        activeDeviceId = settings.deviceId;
+                    }
+                } catch (e) {}
+
+                await populateCameraDropdown(activeDeviceId);
+                checkTorchSupport();
+            } catch (err) {
+                await disposeScannerInstance();
+                document.getElementById('cameraPlaceholder').classList.remove('hidden');
+                document.getElementById('laserLine').classList.add('hidden');
+                document.getElementById('btnStartCam').classList.remove('hidden');
+                document.getElementById('btnStopCam').classList.add('hidden');
+                if (titleEl) titleEl.textContent = 'Kamera Tidak Dapat Diakses';
+                if (descEl) descEl.textContent = 'Pastikan halaman dibuka lewat HTTPS/localhost/APK dan izin kamera diizinkan, atau gunakan Pindai Foto Barcode.';
+                showToast('Gagal mengaktifkan kamera. Gunakan Pindai Foto Barcode atau input kode.', 'warning');
+            }
+        }
+
+        async function handleCameraChange() {
+            const camSelect = document.getElementById('cameraSelect');
+            if (!camSelect.value) return;
+            if (isScanningCamera) {
+                await startCamera(camSelect.value);
+            }
+        }
+
+        async function stopCamera() {
+            await disposeScannerInstance();
+            const titleEl = document.getElementById('cameraStatusTitle');
+            const descEl = document.getElementById('cameraStatusDesc');
+            if (titleEl) titleEl.textContent = 'Kamera Dimatikan';
+            if (descEl) descEl.textContent = 'Klik "Aktifkan Kamera" untuk memindai kembali, atau pilih file foto barcode.';
+            document.getElementById('cameraPlaceholder').classList.remove('hidden');
+            document.getElementById('laserLine').classList.add('hidden');
+            document.getElementById('btnStartCam').classList.remove('hidden');
+            document.getElementById('btnStopCam').classList.add('hidden');
+        }
+
+        function getActiveVideoTrack() {
+            const videoEl = document.querySelector('#reader video');
+            if (videoEl && videoEl.srcObject && typeof videoEl.srcObject.getVideoTracks === 'function') {
+                const tracks = videoEl.srcObject.getVideoTracks();
+                return tracks.length > 0 ? tracks[0] : null;
+            }
+            return null;
+        }
+
+        function checkTorchSupport() {
+            try {
+                const track = getActiveVideoTrack();
+                const caps = track && typeof track.getCapabilities === 'function' ? track.getCapabilities() : null;
+                const supported = Boolean(caps && caps.torch);
+                updateTorchButton(supported, false);
+            } catch (e) {
+                updateTorchButton(false, false);
+            }
+        }
+
+        function updateTorchButton(visible, isOn) {
+            const btn = document.getElementById('btnToggleTorch');
+            const label = document.getElementById('torchLabel');
+            if (!btn || !label) return;
+            if (!visible) {
+                btn.classList.add('hidden');
+                return;
+            }
+            btn.classList.remove('hidden');
+            if (isOn) {
+                btn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold shadow-sm transition';
+                label.textContent = 'Lampu ON';
+            } else {
+                btn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition';
+                label.textContent = 'Lampu';
+            }
+        }
+
+        async function toggleTorch() {
+            const track = getActiveVideoTrack();
+            if (!track || typeof track.applyConstraints !== 'function') return;
+            try {
+                const nextState = !torchEnabled;
+                await track.applyConstraints({ advanced: [{ torch: nextState }] });
+                torchEnabled = nextState;
+                updateTorchButton(true, torchEnabled);
+            } catch (e) {
+                showToast('Lampu flash tidak didukung pada kamera ini.', 'warning');
+            }
+        }
+
+        async function handleFileScan(event) {
+            const input = event.target;
+            const file = input.files && input.files[0];
+            if (!file) return;
+
+            try {
+                if (isScanningCamera) {
+                    await stopCamera();
+                } else {
+                    await disposeScannerInstance();
+                }
+
+                html5QrCode = createScannerInstance();
+                const decodedText = await html5QrCode.scanFile(file, true);
+                document.getElementById('cameraPlaceholder').classList.add('hidden');
+                await processScannedCode(decodedText);
+            } catch (err) {
+                playBeep('error');
+                showToast('Barcode Code 128 tidak terbaca pada foto tersebut. Pastikan gambar jelas dan fokus.', 'error');
+            } finally {
+                input.value = '';
+            }
+        }
+
+        function handleManualSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('manualCodeInput');
+            const code = input.value.trim();
+            if (!code) return;
+            input.value = '';
+            if (!isMobileDevice) {
+                input.focus();
+            }
+            processScannedCode(code);
+        }
+
+        function handleKegiatanSelect() {
+            const sel = document.getElementById('kegiatanSelect');
+            const inp = document.getElementById('kegiatanInput');
+            if (sel.value !== 'CUSTOM') {
+                inp.value = sel.value;
+            } else {
+                inp.value = '';
+                inp.focus();
+            }
+            updateStatistics();
+        }
+
+        function handleKegiatanInputChange() {
+            updateStatistics();
+        }
+
+        function setStatScope(scope) {
+            statScope = scope === 'all' ? 'all' : 'session';
+            const btnSession = document.getElementById('btnStatScopeSession');
+            const btnAll = document.getElementById('btnStatScopeAll');
+
+            if (statScope === 'session') {
+                btnSession.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-sm transition';
+                btnAll.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+            } else {
+                btnAll.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-sm transition';
+                btnSession.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+            }
+            updateStatistics();
+        }
+
+        function formatTimestampIndonesia(date) {
+            const pad = (n) => String(n).padStart(2, '0');
+            return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+        }
+
+        async function processScannedCode(rawCode) {
+            const cleanCode = String(rawCode || '').trim().toUpperCase();
+            const person = MASTER_MAP[cleanCode];
+
+            if (!person) {
+                playBeep('error');
+                showToast(`Kode "${cleanCode}" tidak terdaftar dalam database 64 petugas PPIH Kloter!`, 'error');
+                return;
+            }
+
+            const kegiatan = document.getElementById('kegiatanInput').value.trim() || 'Umum';
+            const preventDuplicate = document.getElementById('preventDuplicateToggle').checked;
+
+            if (preventDuplicate) {
+                const alreadyExists = scanLogs.some(
+                    log => log.kode === person.kode && String(log.kegiatan || '').toLowerCase() === kegiatan.toLowerCase()
+                );
+                if (alreadyExists) {
+                    playBeep('error');
+                    showToast(`Ditolak: ${person.nama} (${person.kode}) sudah tercatat pada sesi "${kegiatan}".`, 'warning');
+                    displayResultCard(person, kegiatan, 'Sudah Tercatat (Duplikat)', 'duplicate');
+                    return;
+                }
+            }
+
+            playBeep('success');
+            const nowStr = formatTimestampIndonesia(new Date());
+            const recordId = 'SCAN-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+
+            const newRecord = {
+                id: recordId,
+                timestamp: nowStr,
+                kegiatan: kegiatan,
+                kode: person.kode,
+                nama: person.nama,
+                nip: person.nip,
+                jk: person.jk,
+                tugas: person.tugas,
+                kategori: person.kategori,
+                syncStatus: 'pending'
+            };
+
+            scanLogs.unshift(newRecord);
+            saveLogsToStorage();
+            renderHistoryTable();
+            displayResultCard(person, kegiatan, nowStr, 'sending');
+
+            await sendRecordToGoogleSheets(newRecord);
+        }
+
+        function displayResultCard(person, kegiatan, waktu, state) {
+            document.getElementById('emptyResultState').classList.add('hidden');
+            document.getElementById('populatedResultState').classList.remove('hidden');
+
+            document.getElementById('resNama').textContent = person.nama;
+            document.getElementById('resTugas').textContent = person.tugas;
+            document.getElementById('resKode').textContent = person.kode;
+            document.getElementById('resNip').textContent = person.nip;
+            document.getElementById('resJk').textContent = person.jk;
+            document.getElementById('resKegiatan').textContent = kegiatan;
+            document.getElementById('resWaktu').textContent = waktu;
+
+            const katBadge = document.getElementById('resKategoriBadge');
+            katBadge.textContent = person.kategori.toUpperCase();
+            katBadge.className = 'inline-block px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wide mb-2 ' + getCategoryBadgeClass(person.kategori);
+
+            updateResultCardSyncBadge(state);
+        }
+
+        function updateResultCardSyncBadge(state) {
+            const badge = document.getElementById('scanSyncStatusBadge');
+            if (state === 'sending') {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800';
+                badge.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim ke Sheets...';
+            } else if (state === 'synced') {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+                badge.innerHTML = '<i class="fa-solid fa-circle-check"></i> Terkirim ke Google Sheets';
+            } else if (state === 'local') {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+                badge.innerHTML = '<i class="fa-solid fa-hard-drive"></i> Tersimpan Lokal (URL Belum Diisi)';
+            } else if (state === 'duplicate') {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+                badge.innerHTML = '<i class="fa-solid fa-ban"></i> Scan Ganda Dicegah';
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+                badge.innerHTML = '<i class="fa-solid fa-clock"></i> Menunggu Sinkron Ulang';
+            }
+        }
+
+        async function sendRecordToGoogleSheets(record) {
+            const sheetUrl = document.getElementById('sheetUrlInput').value.trim();
+            if (!sheetUrl) {
+                record.syncStatus = 'local';
+                saveLogsToStorage();
+                renderHistoryTable();
+                updateResultCardSyncBadge('local');
+                showToast(`${record.nama} tercatat lokal. Isi URL Google Sheets untuk kirim otomatis.`, 'info');
+                return false;
+            }
+
+            if (navigator.onLine === false) {
+                record.syncStatus = 'pending';
+                saveLogsToStorage();
+                renderHistoryTable();
+                updateResultCardSyncBadge('pending');
+                showToast(`Mode offline: ${record.nama} disimpan dan akan dikirim saat online.`, 'warning');
+                return false;
+            }
+
+            try {
+                const response = await fetch(sheetUrl, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify({
+                        timestamp: record.timestamp,
+                        kegiatan: record.kegiatan,
+                        kode: record.kode,
+                        nama: record.nama,
+                        nip: record.nip,
+                        jk: record.jk,
+                        tugas: record.tugas,
+                        kategori: record.kategori
+                    })
+                });
+
+                if (response.type === 'opaque') {
+                    record.syncStatus = 'synced';
+                    saveLogsToStorage();
+                    renderHistoryTable();
+                    updateResultCardSyncBadge('synced');
+                    updateConnectionBadge('connected');
+                    showToast(`Data dikirim ke Google Sheets: ${record.nama}`, 'success');
+                    return true;
+                }
+
+                if (response.ok) {
+                    const text = await response.text();
+                    let isSuccess = true;
+                    if (text) {
+                        try {
+                            const parsed = JSON.parse(text);
+                            if (parsed && parsed.status && parsed.status !== 'success' && parsed.status !== 'ok') {
+                                isSuccess = false;
+                            }
+                        } catch (e) {}
+                    }
+                    if (!isSuccess) throw new Error('Apps Script mengembalikan status gagal');
+
+                    record.syncStatus = 'synced';
+                    saveLogsToStorage();
+                    renderHistoryTable();
+                    updateResultCardSyncBadge('synced');
+                    updateConnectionBadge('connected');
+                    showToast(`Berhasil terinput ke Google Sheets: ${record.nama}`, 'success');
+                    return true;
+                }
+
+                throw new Error('HTTP ' + response.status);
+            } catch (error) {
+                record.syncStatus = 'pending';
+                saveLogsToStorage();
+                renderHistoryTable();
+                updateResultCardSyncBadge('pending');
+                showToast(`Gagal kirim ke Sheets (masuk antrean tertunda): ${record.nama}`, 'warning');
+                return false;
+            }
+        }
+
+        async function syncAllPending() {
+            const sheetUrl = document.getElementById('sheetUrlInput').value.trim();
+            if (!sheetUrl) {
+                showToast('Masukkan URL Google Apps Script terlebih dahulu.', 'error');
+                openSetupModal();
+                return;
+            }
+
+            if (navigator.onLine === false) {
+                showToast('Perangkat sedang offline. Periksa koneksi internet Anda.', 'warning');
+                return;
+            }
+
+            const pendingItems = scanLogs.filter(item => item.syncStatus !== 'synced');
+            if (pendingItems.length === 0) {
+                showToast('Semua data riwayat sudah tersinkron ke Google Sheets.', 'success');
+                return;
+            }
+
+            const btn = document.getElementById('btnSyncPending');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyinkronkan...';
+
+            let successCount = 0;
+            for (const item of [...pendingItems].reverse()) {
+                const ok = await sendRecordToGoogleSheets(item);
+                if (ok) successCount++;
+            }
+
+            btn.disabled = false;
+            renderHistoryTable();
+            showToast(`Sinkronisasi selesai: ${successCount} dari ${pendingItems.length} data terkirim.`, 'success');
+        }
+
+        function saveSheetUrl() {
+            const url = document.getElementById('sheetUrlInput').value.trim();
+            localStorage.setItem(STORAGE_KEY_URL, url);
+            updateConnectionBadge(url ? 'configured' : 'unconfigured');
+        }
+
+        function updateConnectionBadge(status) {
+            const badge = document.getElementById('connectionBadge');
+            if (status === 'connected') {
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
+                badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Terhubung Online';
+            } else if (status === 'configured') {
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800';
+                badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-blue-500"></span> URL Siap';
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800';
+                badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span> Belum Terhubung';
+            }
+        }
+
+        async function testConnection() {
+            const url = document.getElementById('sheetUrlInput').value.trim();
+            if (!url) {
+                showToast('Tempelkan URL Web App Google Apps Script terlebih dahulu.', 'error');
+                return;
+            }
+            const btn = document.getElementById('btnTestConn');
+            btn.disabled = true;
+            btn.textContent = 'Menguji...';
+            try {
+                const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+                if (res.type === 'opaque') {
+                    updateConnectionBadge('connected');
+                    showToast('Endpoint merespons (mode opaque). Siap menerima data scan.', 'success');
+                    return;
+                }
+                const data = await res.json();
+                if (data && (data.status === 'ok' || data.status === 'success')) {
+                    updateConnectionBadge('connected');
+                    showToast('Koneksi berhasil! Google Sheets siap menerima data scan.', 'success');
+                } else {
+                    throw new Error('Respon tidak valid');
+                }
+            } catch (e) {
+                showToast('Gagal menguji koneksi. Pastikan akses Web App disetel ke "Anyone / Siapa saja".', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Tes Koneksi';
+            }
+        }
+
+        function saveLogsToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(scanLogs));
+            } catch (e) {
+                showToast('Penyimpanan lokal penuh. Unduh CSV atau hapus riwayat lama.', 'warning');
+            }
+            updateStatistics();
+        }
+
+        function updateStatistics() {
+            const activeKegiatan = document.getElementById('kegiatanInput').value.trim() || 'Umum';
+            const scopeLogs = statScope === 'session'
+                ? scanLogs.filter(l => String(l.kegiatan || '').toLowerCase() === activeKegiatan.toLowerCase())
+                : scanLogs;
+
+            const uniqueCodes = new Set(scopeLogs.map(l => l.kode));
+            let ketua = 0, pembimbing = 0, dokter = 0, perawat = 0;
+
+            uniqueCodes.forEach(kode => {
+                const p = MASTER_MAP[kode];
+                if (!p) return;
+                if (p.kategori === 'ketua') ketua++;
+                else if (p.kategori === 'pembimbing') pembimbing++;
+                else if (p.kategori === 'Dokter') dokter++;
+                else if (p.kategori === 'Perawat') perawat++;
+            });
+
+            document.getElementById('statScopeLabel').textContent = statScope === 'session'
+                ? `Sesi Aktif ("${activeKegiatan}")`
+                : 'Semua Sesi Gabungan';
+            document.getElementById('statTotal').textContent = scopeLogs.length;
+            document.getElementById('statUniqueSubtitle').textContent = `${uniqueCodes.size} unik dari 64 petugas`;
+            document.getElementById('statKetua').innerHTML = `${ketua} <span class="text-xs font-normal text-slate-400">/ 16</span>`;
+            document.getElementById('statPembimbing').innerHTML = `${pembimbing} <span class="text-xs font-normal text-slate-400">/ 16</span>`;
+            document.getElementById('statDokter').innerHTML = `${dokter} <span class="text-xs font-normal text-slate-400">/ 16</span>`;
+            document.getElementById('statPerawat').innerHTML = `${perawat} <span class="text-xs font-normal text-slate-400">/ 16</span>`;
+
+            const pending = scanLogs.filter(l => l.syncStatus !== 'synced').length;
+            const pendingEl = document.getElementById('pendingCount');
+            if (pendingEl) pendingEl.textContent = pending;
+        }
+
+        function getCategoryBadgeClass(kategori) {
+            switch (kategori) {
+                case 'ketua': return 'bg-blue-100 text-blue-800';
+                case 'pembimbing': return 'bg-purple-100 text-purple-800';
+                case 'Dokter': return 'bg-rose-100 text-rose-800';
+                case 'Perawat': return 'bg-teal-100 text-teal-800';
+                default: return 'bg-slate-100 text-slate-800';
+            }
+        }
+
+        function renderHistoryTable() {
+            const tbody = document.getElementById('historyTableBody');
+            const query = document.getElementById('searchHistoryInput').value.toLowerCase().trim();
+            const filterKat = document.getElementById('filterKategoriSelect').value;
+
+            const filtered = scanLogs.filter(item => {
+                const matchKat = filterKat === 'ALL' || item.kategori === filterKat;
+                const matchQuery = !query ||
+                    item.nama.toLowerCase().includes(query) ||
+                    item.kode.toLowerCase().includes(query) ||
+                    item.nip.toLowerCase().includes(query) ||
+                    item.kegiatan.toLowerCase().includes(query);
+                return matchKat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="py-10 text-center text-slate-400 text-sm">
+                            Belum ada data pemindaian yang ditampilkan.
+                        </td>
+                    </tr>`;
+            } else {
+                tbody.innerHTML = filtered.map((item, idx) => {
+                    const statusHtml = item.syncStatus === 'synced'
+                        ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-check"></i> Terkirim</span>`
+                        : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800"><i class="fa-solid fa-clock"></i> Tertunda</span>`;
+
+                    return `
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="py-3 px-4 font-semibold text-slate-500">${filtered.length - idx}</td>
+                            <td class="py-3 px-4 font-mono text-xs text-slate-600 whitespace-nowrap">${escapeHtml(item.timestamp)}</td>
+                            <td class="py-3 px-4 font-semibold text-emerald-700">${escapeHtml(item.kegiatan)}</td>
+                            <td class="py-3 px-4 font-mono font-bold text-slate-900">${escapeHtml(item.kode)}</td>
+                            <td class="py-3 px-4 font-bold text-slate-800">${escapeHtml(item.nama)}</td>
+                            <td class="py-3 px-4 font-mono text-xs text-slate-600">${escapeHtml(item.nip)}</td>
+                            <td class="py-3 px-4">
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold ${getCategoryBadgeClass(item.kategori)}">
+                                    ${escapeHtml(item.tugas)}
+                                </span>
+                            </td>
+                            <td class="py-3 px-4 whitespace-nowrap">${statusHtml}</td>
+                            <td class="py-3 px-4 text-center">
+                                <button type="button" onclick="deleteSingleLog('${escapeHtml(item.id)}')" title="Hapus baris" class="text-slate-400 hover:text-rose-600 p-2 transition">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            const pending = scanLogs.filter(l => l.syncStatus !== 'synced').length;
+            document.getElementById('btnSyncPending').innerHTML = `<i class="fa-solid fa-rotate"></i> Sinkronkan Tertunda (<span id="pendingCount">${pending}</span>)`;
+        }
+
+        function deleteSingleLog(id) {
+            scanLogs = scanLogs.filter(item => item.id !== id);
+            saveLogsToStorage();
+            renderHistoryTable();
+            showToast('Baris riwayat dihapus.', 'info');
+        }
+
+        function exportToCsv() {
+            if (scanLogs.length === 0) {
+                showToast('Belum ada data riwayat untuk diunduh.', 'warning');
+                return;
+            }
+            const headers = ['No', 'Waktu Scan', 'Kegiatan / Sesi', 'Kode', 'Nama Lengkap', 'NIP', 'Jenis Kelamin', 'Jenis Tugas', 'Kategori', 'Status Spreadsheet'];
+            const rows = scanLogs.map((item, idx) => [
+                scanLogs.length - idx,
+                item.timestamp,
+                item.kegiatan,
+                item.kode,
+                item.nama,
+                `="${item.nip}"`,
+                item.jk,
+                item.tugas,
+                item.kategori,
+                item.syncStatus === 'synced' ? 'Terkirim' : 'Tertunda'
+            ]);
+
+            const csvContent = '\uFEFF' + [headers, ...rows]
+                .map(row => row.map(val => `"${String(val).replace(/"/g, '""')}"`).join(','))
+                .join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Rekap_Scan_PPIH_Kloter_1448H_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('File CSV berhasil diunduh.', 'success');
+        }
+
+        async function downloadStandaloneApp() {
+            if (isScanningCamera) {
+                await stopCamera();
+            }
+
+            const clone = document.documentElement.cloneNode(true);
+            clone.querySelectorAll('base').forEach(el => el.remove());
+
+            ['setupModal', 'databaseModal', 'clearConfirmModal', 'barcodeGeneratorModal', 'androidCapModal'].forEach(id => {
+                const modal = clone.querySelector('#' + id);
+                if (modal) modal.classList.add('hidden');
+            });
+
+            const toastBox = clone.querySelector('#toastContainer');
+            if (toastBox) toastBox.innerHTML = '';
+
+            const readerEl = clone.querySelector('#reader');
+            if (readerEl) readerEl.innerHTML = '';
+
+            const laserEl = clone.querySelector('#laserLine');
+            if (laserEl) laserEl.classList.add('hidden');
+
+            const placeholderEl = clone.querySelector('#cameraPlaceholder');
+            if (placeholderEl) placeholderEl.classList.remove('hidden');
+
+            const btnStart = clone.querySelector('#btnStartCam');
+            if (btnStart) btnStart.classList.remove('hidden');
+
+            const btnStop = clone.querySelector('#btnStopCam');
+            if (btnStop) btnStop.classList.add('hidden');
+
+            const btnTorch = clone.querySelector('#btnToggleTorch');
+            if (btnTorch) btnTorch.classList.add('hidden');
+
+            const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Scanner_Barcode_128_PPIH_Kloter_1448H_Android.html';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('File aplikasi HTML mandiri berhasil disimpan.', 'success');
+        }
+
+        function openSetupModal() {
+            document.getElementById('setupModal').classList.remove('hidden');
+        }
+        function closeSetupModal() {
+            document.getElementById('setupModal').classList.add('hidden');
+        }
+
+        function openAndroidCapModal() {
+            document.getElementById('androidCapModal').classList.remove('hidden');
+        }
+        function closeAndroidCapModal() {
+            document.getElementById('androidCapModal').classList.add('hidden');
+        }
+
+        function openBarcodeGeneratorModal() {
+            document.getElementById('barcodeGeneratorModal').classList.remove('hidden');
+            renderBarcodeCards();
+        }
+        function closeBarcodeGeneratorModal() {
+            document.getElementById('barcodeGeneratorModal').classList.add('hidden');
+        }
+
+        function renderBarcodeCards() {
+            const filterKat = document.getElementById('barcodeCategoryFilter').value;
+            const container = document.getElementById('barcodePrintArea');
+            const list = MASTER_DATA.filter(p => filterKat === 'ALL' || p.kategori === filterKat);
+
+            container.innerHTML = list.map((p, idx) => `
+                <div class="bg-white border border-slate-200 rounded-xl p-3.5 flex flex-col items-center text-center shadow-sm">
+                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded ${getCategoryBadgeClass(p.kategori)}">${escapeHtml(p.tugas)}</span>
+                    <p class="font-extrabold text-sm text-slate-800 mt-1.5">${escapeHtml(p.nama)}</p>
+                    <p class="text-[11px] font-mono text-slate-500">NIP: ${escapeHtml(p.nip)}</p>
+                    <svg id="bc-${idx}" class="w-full max-w-[230px] mt-2"></svg>
+                </div>
+            `).join('');
+
+            if (typeof JsBarcode !== 'undefined') {
+                list.forEach((p, idx) => {
+                    try {
+                        JsBarcode(`#bc-${idx}`, p.kode, {
+                            format: 'CODE128',
+                            width: 1.6,
+                            height: 48,
+                            displayValue: true,
+                            fontSize: 12,
+                            margin: 4
+                        });
+                    } catch (e) {}
+                });
+            }
+        }
+
+        async function copyTextWithFallback(elementId, successMessage) {
+            const el = document.getElementById(elementId);
+            const text = el ? el.value : '';
+            try {
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    await navigator.clipboard.writeText(text);
+                    showToast(successMessage, 'success');
+                    return;
+                }
+            } catch (e) {}
+            if (!el) return;
+            el.focus();
+            el.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMessage, 'success');
+            } catch (e) {
+                showToast('Silakan salin kode secara manual.', 'warning');
+            }
+        }
+
+        function openDatabaseModal() {
+            document.getElementById('databaseModal').classList.remove('hidden');
+            renderMasterTable();
+        }
+        function closeDatabaseModal() {
+            document.getElementById('databaseModal').classList.add('hidden');
+        }
+        function renderMasterTable() {
+            const query = document.getElementById('searchMasterInput').value.toLowerCase().trim();
+            const tbody = document.getElementById('masterTableBody');
+            const filtered = MASTER_DATA.filter(p =>
+                p.kode.toLowerCase().includes(query) ||
+                p.nama.toLowerCase().includes(query) ||
+                p.tugas.toLowerCase().includes(query)
+            );
+            tbody.innerHTML = filtered.map(p => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono font-bold text-slate-900">${escapeHtml(p.kode)}</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">${escapeHtml(p.nama)}</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">${escapeHtml(p.nip)}</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold ${getCategoryBadgeClass(p.kategori)}">${escapeHtml(p.tugas)}</span></td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="simulateScan('${escapeHtml(p.kode)}')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Tes Scan
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        function simulateScan(kode) {
+            closeDatabaseModal();
+            processScannedCode(kode);
+        }
+
+        function openClearConfirmModal() {
+            if (scanLogs.length === 0) {
+                showToast('Riwayat sudah kosong.', 'info');
+                return;
+            }
+            document.getElementById('clearConfirmModal').classList.remove('hidden');
+        }
+        function closeClearConfirmModal() {
+            document.getElementById('clearConfirmModal').classList.add('hidden');
+        }
+        function confirmClearHistory() {
+            scanLogs = [];
+            saveLogsToStorage();
+            renderHistoryTable();
+            closeClearConfirmModal();
+            showToast('Seluruh riwayat scan lokal berhasil dihapus.', 'success');
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const styles = {
+                success: 'bg-emerald-800 text-white border-emerald-600',
+                error: 'bg-rose-700 text-white border-rose-500',
+                warning: 'bg-amber-600 text-white border-amber-400',
+                info: 'bg-slate-800 text-white border-slate-600'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-xmark',
+                warning: 'fa-triangle-exclamation',
+                info: 'fa-circle-info'
+            };
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-all duration-300 ${styles[type] || styles.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base shrink-0"></i><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+
+</body></html>
